@@ -1,16 +1,49 @@
-# React + Vite
+# Project Notes / User Roles and Flow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Default Accounts
+- **Admin:**  
+  Email: `admin@gmail.com`  
+  Password: `123456`
 
-Currently, two official plugins are available:
+- **User:**  
+  Email: `beckham@gmail.com`  
+  Password: `123456`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Tourist:**  
+  Email: `borshon@gmail.com`  
+  Password: `123456`
 
-## React Compiler
+- **Guide:**  
+  Email: `john@snow.com`  
+  Password: `123456`
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## User Role Flow
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. **User Login**  
+   - When a user logs in for the first time, their role is automatically set to `user` in the database.
+
+2. **Booking a Tour Package**  
+   - From a tour package page (`tour_package -> details`), a user fills the `Book This Tour` form.
+   - Once the booking is confirmed:
+     - A new Nav link `My Bookings` appears.
+     - Clicking `Pay` button redirects to Stripe payment.
+     - After successful payment, the user's role changes to `tourist`.
+     - The Nav link `My Bookings` converts into `Dashboard`.
+
+3. **Become a Guide**  
+   - Users can fill a `Become a Guide` form.
+   - Admin reviews requests in `Manage Candidate` page.
+   - Upon approval, the user's role changes to `guide`.
+
+4. **Package Booking Restrictions**  
+   - **Guide** and **Admin** **cannot** book any packages.  
+   - **User** and **Tourist** **can** book packages.
+
+---
+
+> >==>> **Note:** Roles dynamically change based on user actions:
+> - `user` → `tourist` after successful tour booking & payment.  
+> - `user` → `guide` after admin approval via Manage Candidate.  
+> - Admin & Guide have restricted access for package booking.

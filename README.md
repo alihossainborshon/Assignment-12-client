@@ -6,11 +6,11 @@
   Password: `123456`
 
 - **User:**  
-  Email: `beckham@gmail.com`  
+  Email: `kaka@gmail.com`  
   Password: `123456`
 
 - **Tourist:**  
-  Email: `borshon@gmail.com`  
+  Email: `naimar@gmail.com`  
   Password: `123456`
 
 - **Guide:**  
